@@ -49,6 +49,17 @@
       },
       "description": "Mod: suggests up to three next prompts above the input after each turn (upstream: anthropics/claude-plugins-community)",
       "category": "productivity"
+    },
+    {
+      "name": "blast-radius",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-code-playground.git",
+        "path": "claude-code/mods/blast-radius",
+        "sha": "569c5283d9a0a7ee7938df85bb32e4f48cbb8c86"
+      },
+      "description": "Mod: holds risky shell commands (rm -rf, git reset --hard, git clean, force push, migrations) and shows what they would change, with Proceed and Cancel (upstream: anthropics/claude-code-playground)",
+      "category": "development"
     }
   ]
 }

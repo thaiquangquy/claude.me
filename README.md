@@ -87,6 +87,12 @@ The marketplace also lists three plugins from [anthropics/claude-plugins-communi
 
 To pull the latest upstream version, run `claude plugin update <name>@thaiquangquy-skills`. To pin a plugin to one version, add `"ref": "<tag-or-branch>"` or `"sha": "<commit>"` to its `source` in `.claude-plugin/marketplace.json`.
 
+The marketplace lists [`blast-radius`](https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/blast-radius) from [anthropics/claude-code-playground](https://github.com/anthropics/claude-code-playground) the same way. It holds risky shell commands (`rm -rf`, `git reset --hard`, `git clean`, force push, migrations) until you press Proceed or Cancel. It is pinned with `sha`, because a mod runs code on your machine: change the `sha` in `marketplace.json` after reviewing a newer version. To list pending migrations it runs the project's own status command, which loads project code before you answer.
+
+```
+/plugin install blast-radius@thaiquangquy-skills
+```
+
 ## First-time setup (new machine)
 
 ```bash
