@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "personal-skills",
+      "name": "qtq",
       "source": "./",
       "description": "Personal Claude Code skill bundle",
       "category": "development"

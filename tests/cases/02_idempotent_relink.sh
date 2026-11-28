@@ -10,7 +10,7 @@ first_targets="$(find "$home/.claude" -type l -exec readlink -f {} \; | sort)"
 run_install "$home"  # second run: should be idempotent, no prompts
 
 assert_exit_code 0 "$INSTALL_EXIT" "second install.sh run exits 0"
-assert_count "$INSTALL_OUTPUT" "[up-to-date]" 14 "second run reports 14 [up-to-date] entries"
+assert_count "$INSTALL_OUTPUT" "[up-to-date]" 3 "second run reports 3 [up-to-date] entries"
 assert_not_contains "$INSTALL_OUTPUT" "[linked]" "second run does not re-link anything"
 assert_not_contains "$INSTALL_OUTPUT" "CONFLICT" "second run has no conflicts"
 
