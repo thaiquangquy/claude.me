@@ -84,3 +84,6 @@ Every plugin under `mods/` must pass the plugin directory's checks before releas
 - **Before release**: `claude plugin validate mods/<name>` with no warnings and `claude plugin test mods/<name>` passing; bump `version`.
 
 See `mods/pace-line` for a mod that meets all of these.
+
+# html-plan skill
+- Always set dark theme on plans made with the html-plan skill: write the root tag as `<html lang="en" data-theme="dark">` before running `pack.mjs`. The integrated browser forces light mode on local files, so this attribute is the only way to get dark without serving the file. Remove it only if I ask for light or system theme.
