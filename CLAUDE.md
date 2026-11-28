@@ -54,6 +54,19 @@ Example:
 - After an HTTPS push, sync the tracking ref: `git update-ref refs/remotes/origin/<branch> <sha>`.
 - Fetch the same way when needed (`git -c credential.helper='!gh auth git-credential' fetch https://github.com/<owner>/<repo>.git`); do not use the SSH `origin` URL.
 
+# Adding a skill (namespace `qtq`)
+
+My skills live in the `claude.me` repo and load as the `qtq` plugin, so each is invoked as `/qtq:<name>`. When I ask for a new skill of my own, from any project:
+
+1. Find the repo: `cd -P ~/.claude/skills/qtq`.
+2. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. `<name>` is lowercase with hyphens, without the `qtq:` prefix.
+3. Add `"./skills/<name>"` to the `skills` list in `.claude-plugin/plugin.json`.
+4. Add a `/qtq:<name>` row to the Skills table in `README.md`.
+5. Run `bash tests/run.sh` and `claude plugin validate .`.
+6. Tell me to run `/reload-plugins`. Commit and push only when I ask.
+
+Do not put the skill straight into `~/.claude/skills/` or add it to `install.sh`: it would load without the prefix.
+
 # Publishing a mod (plugin directory validation)
 
 Every plugin under `mods/` must pass the plugin directory's checks before release. Build these in from the start, not at publish time:
@@ -71,3 +84,6 @@ Every plugin under `mods/` must pass the plugin directory's checks before releas
 - **Before release**: `claude plugin validate mods/<name>` with no warnings and `claude plugin test mods/<name>` passing; bump `version`.
 
 See `mods/pace-line` for a mod that meets all of these.
+
+# html-plan skill
+- Always set dark theme on plans made with the html-plan skill: write the root tag as `<html lang="en" data-theme="dark">` before running `pack.mjs`. The integrated browser forces light mode on local files, so this attribute is the only way to get dark without serving the file. Remove it only if I ask for light or system theme.

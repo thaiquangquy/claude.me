@@ -3,23 +3,11 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/harness.sh"
 
-# This list mirrors install.sh's FILES map. Case 08 separately checks the
-# skills-directory subset for drift against install.sh's mkdir -p list.
+# This list mirrors install.sh's FILES map.
 FILES=(
   "CLAUDE.md:CLAUDE.md"
   "settings.json:settings.json"
   "statusline.sh:statusline.sh"
-  "skills/sync-claude.md:skills/sync-claude.md"
-  "skills/commit-and-push/SKILL.md:skills/commit-and-push/SKILL.md"
-  "skills/create-readme/SKILL.md:skills/create-readme/SKILL.md"
-  "skills/blind-spot-pass/SKILL.md:skills/blind-spot-pass/SKILL.md"
-  "skills/brainstorm-and-prototype/SKILL.md:skills/brainstorm-and-prototype/SKILL.md"
-  "skills/interview-me/SKILL.md:skills/interview-me/SKILL.md"
-  "skills/reference-reimplement/SKILL.md:skills/reference-reimplement/SKILL.md"
-  "skills/implementation-plan/SKILL.md:skills/implementation-plan/SKILL.md"
-  "skills/implementation-notes/SKILL.md:skills/implementation-notes/SKILL.md"
-  "skills/pitch-doc/SKILL.md:skills/pitch-doc/SKILL.md"
-  "skills/change-quiz/SKILL.md:skills/change-quiz/SKILL.md"
 )
 
 home="$(new_fixture_home)"
@@ -33,7 +21,9 @@ for entry in "${FILES[@]}"; do
   assert_symlink_to_repo "$home/.claude/$dst_rel" "$src_rel" "$dst_rel is symlinked to repo"
 done
 
-assert_count "$INSTALL_OUTPUT" "[linked]" 14 "output reports 14 [linked] entries"
+assert_symlink_to_repo "$home/.claude/skills/qtq" "." "repo is linked as the qtq plugin"
+
+assert_count "$INSTALL_OUTPUT" "[linked]" 3 "output reports 3 [linked] entries"
 assert_not_contains "$INSTALL_OUTPUT" "[up-to-date]" "no [up-to-date] entries on first install"
 assert_not_contains "$INSTALL_OUTPUT" "CONFLICT" "no conflicts on first install"
 

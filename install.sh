@@ -10,40 +10,16 @@ declare -A FILES=(
   ["CLAUDE.md"]="CLAUDE.md"
   ["settings.json"]="settings.json"
   ["statusline.sh"]="statusline.sh"
-  ["skills/sync-claude.md"]="skills/sync-claude.md"
-  ["skills/commit-and-push/SKILL.md"]="skills/commit-and-push/SKILL.md"
-  ["skills/create-readme/SKILL.md"]="skills/create-readme/SKILL.md"
-  ["skills/blind-spot-pass/SKILL.md"]="skills/blind-spot-pass/SKILL.md"
-  ["skills/brainstorm-and-prototype/SKILL.md"]="skills/brainstorm-and-prototype/SKILL.md"
-  ["skills/interview-me/SKILL.md"]="skills/interview-me/SKILL.md"
-  ["skills/reference-reimplement/SKILL.md"]="skills/reference-reimplement/SKILL.md"
-  ["skills/implementation-plan/SKILL.md"]="skills/implementation-plan/SKILL.md"
-  ["skills/implementation-notes/SKILL.md"]="skills/implementation-notes/SKILL.md"
-  ["skills/pitch-doc/SKILL.md"]="skills/pitch-doc/SKILL.md"
-  ["skills/change-quiz/SKILL.md"]="skills/change-quiz/SKILL.md"
-  ["skills/add-best-practice/SKILL.md"]="skills/add-best-practice/SKILL.md"
 )
 
 echo "==> Installing claude.me config from $REPO_DIR"
+mkdir -p "$CLAUDE_DIR"
 
 # WSL/Windows symlink warning
 if grep -qi microsoft /proc/version 2>/dev/null; then
   echo "    [WSL detected] Symlinks require Developer Mode enabled in Windows."
   echo "    If install fails, enable: Settings > For Developers > Developer Mode"
 fi
-
-mkdir -p "$CLAUDE_DIR/skills"
-mkdir -p "$CLAUDE_DIR/skills/commit-and-push"
-mkdir -p "$CLAUDE_DIR/skills/create-readme"
-mkdir -p "$CLAUDE_DIR/skills/blind-spot-pass"
-mkdir -p "$CLAUDE_DIR/skills/brainstorm-and-prototype"
-mkdir -p "$CLAUDE_DIR/skills/interview-me"
-mkdir -p "$CLAUDE_DIR/skills/reference-reimplement"
-mkdir -p "$CLAUDE_DIR/skills/implementation-plan"
-mkdir -p "$CLAUDE_DIR/skills/implementation-notes"
-mkdir -p "$CLAUDE_DIR/skills/pitch-doc"
-mkdir -p "$CLAUDE_DIR/skills/change-quiz"
-mkdir -p "$CLAUDE_DIR/skills/add-best-practice"
 
 # Returns true if $1 is a symlink whose target lives inside $REPO_DIR
 _is_our_symlink() {
@@ -97,6 +73,28 @@ _backup() {
   cp "$1" "$BACKUP_DIR/$(basename "$1")"
   echo "    [backup] $(basename "$1") -> $BACKUP_DIR/"
 }
+
+# Skills load from this repo as the "qtq" plugin (/qtq:<name>). Remove the links older versions of
+# this script made, so each skill is not also listed without the prefix. Only
+# symlinks pointing into this repo are touched.
+for link in "$CLAUDE_DIR"/skills/sync-claude.md "$CLAUDE_DIR"/skills/*/SKILL.md; do
+  [ -L "$link" ] || continue
+  [[ "$(readlink "$link")" == "$REPO_DIR"/skills/* ]] || continue
+  rm "$link"
+  rmdir "$(dirname "$link")" 2>/dev/null || true
+  echo "    [removed] old skill link ${link#"$CLAUDE_DIR"/}"
+done
+
+# A plugin folder under ~/.claude/skills/ loads in place, so linking the repo
+# there makes git pull and local edits apply without a plugin install.
+qtq_link="$CLAUDE_DIR/skills/qtq"
+if [ -e "$qtq_link" ] && [ ! -L "$qtq_link" ]; then
+  echo "    [skip] skills/qtq exists and is not a link — left unchanged"
+else
+  mkdir -p "$CLAUDE_DIR/skills"
+  ln -sfn "$REPO_DIR" "$qtq_link"
+  echo "    [plugin] skills/qtq -> $REPO_DIR"
+fi
 
 # Bash associative arrays iterate in undefined order; that's fine here.
 for src_rel in "${!FILES[@]}"; do

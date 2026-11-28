@@ -9,26 +9,37 @@ Portable Claude Code configuration — global CLAUDE.md, settings, statusline, a
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for Claude (plan format, preferences) |
 | `settings.json` | `~/.claude/settings.json` | Theme, statusline command, marketplace registrations |
 | `statusline.sh` | `~/.claude/statusline.sh` | Custom statusline: model, context %, git info, rate limits |
-| `skills/sync-claude.md` | `~/.claude/skills/sync-claude.md` | `/sync-claude` skill to pull & reinstall |
-| `skills/commit-and-push/SKILL.md` | `~/.claude/skills/commit-and-push/SKILL.md` | `/commit-and-push` skill with conventional commits and PR link |
-| `skills/create-readme/SKILL.md` | `~/.claude/skills/create-readme/SKILL.md` | `/create-readme` skill — generates README.md (banesullivan template) plus a companion DEVELOPMENT.md for dev/contributor instructions, from evidenced project facts |
-| `skills/blind-spot-pass/SKILL.md` | `~/.claude/skills/blind-spot-pass/SKILL.md` | `/blind-spot-pass` skill — surfaces unknown unknowns in an unfamiliar domain/module before you start prompting about it |
-| `skills/brainstorm-and-prototype/SKILL.md` | `~/.claude/skills/brainstorm-and-prototype/SKILL.md` | `/brainstorm-and-prototype` skill — disposable HTML mockups or ranked option lists to react to before committing to a direction |
-| `skills/interview-me/SKILL.md` | `~/.claude/skills/interview-me/SKILL.md` | `/interview-me` skill — asks one ranked, architecture-relevant question at a time before implementation |
-| `skills/reference-reimplement/SKILL.md` | `~/.claude/skills/reference-reimplement/SKILL.md` | `/reference-reimplement` skill — ports semantics (not syntax) from a reference implementation into the target codebase/language |
-| `skills/implementation-plan/SKILL.md` | `~/.claude/skills/implementation-plan/SKILL.md` | `/implementation-plan` skill — HTML plan doc ordered by decision-likely-to-change first, mechanical work last |
-| `skills/implementation-notes/SKILL.md` | `~/.claude/skills/implementation-notes/SKILL.md` | `/implementation-notes` skill — keeps a running implementation-notes.md, defaulting to conservative choices on deviations |
-| `skills/pitch-doc/SKILL.md` | `~/.claude/skills/pitch-doc/SKILL.md` | `/pitch-doc` skill — packages a session's prototype/spec/notes into a demo-first doc for buy-in |
-| `skills/change-quiz/SKILL.md` | `~/.claude/skills/change-quiz/SKILL.md` | `/change-quiz` skill — HTML change report plus a self-graded quiz to verify understanding |
-| `skills/add-best-practice/SKILL.md` | `~/.claude/skills/add-best-practice/SKILL.md` | `/add-best-practice` skill — files a Java best practice noticed in any project into the `java-tutorial` repo's best_practices section and commits/pushes it there |
+
+## Skills
+
+The skills ship in the `qtq` plugin, so each one is invoked as `/qtq:<name>`.
+
+| Skill | Purpose |
+|------|---------|
+| `/qtq:sync-claude` | Pull the latest config and re-run the installer |
+| `/qtq:commit-and-push` | Commit with conventional commits, push, and return the PR link |
+| `/qtq:create-readme` | Generates README.md (banesullivan template) plus a companion DEVELOPMENT.md for dev/contributor instructions, from evidenced project facts |
+| `/qtq:blind-spot-pass` | Surfaces unknown unknowns in an unfamiliar domain/module before you start prompting about it |
+| `/qtq:brainstorm-and-prototype` | Disposable HTML mockups or ranked option lists to react to before committing to a direction |
+| `/qtq:interview-me` | Asks one ranked, architecture-relevant question at a time before implementation |
+| `/qtq:reference-reimplement` | Ports semantics (not syntax) from a reference implementation into the target codebase/language |
+| `/qtq:implementation-plan` | HTML plan doc ordered by decision-likely-to-change first, mechanical work last |
+| `/qtq:implementation-notes` | Keeps a running implementation-notes.md, defaulting to conservative choices on deviations |
+| `/qtq:pitch-doc` | Packages a session's prototype/spec/notes into a demo-first doc for buy-in |
+| `/qtq:change-quiz` | HTML change report plus a self-graded quiz to verify understanding |
+| `/qtq:add-best-practice` | Files a Java best practice noticed in any project into the `java-tutorial` repo's best_practices section and commits/pushes it there |
 
 ## Marketplace
 
-This repo doubles as a Claude Code plugin marketplace (`thaiquangquy-skills`). The `settings.json` installed by this repo already registers the marketplace. On any machine after running `install.sh`, install the skill bundle with:
+`install.sh` links this repo to `~/.claude/skills/qtq`, which Claude Code loads in place as `qtq@skills-dir`. Local edits and `git pull` apply from the next session (or after `/reload-plugins`).
+
+This repo is also a plugin marketplace (`thaiquangquy-skills`), already registered by the `settings.json` it installs. On a machine without a clone, install the bundle with:
 
 ```
-/plugin install personal-skills@thaiquangquy-skills
+/plugin install qtq@thaiquangquy-skills
 ```
+
+Use one route per machine, not both.
 
 To register the marketplace manually (if you manage `settings.json` separately), add to `~/.claude/settings.json`:
 
@@ -90,7 +101,7 @@ bash ~/claude.me/install.sh
 Inside Claude Code, run:
 
 ```
-/sync-claude
+/qtq:sync-claude
 ```
 
 Or manually:
@@ -101,10 +112,10 @@ cd ~/claude.me && git pull && bash install.sh
 
 ## Adding new config
 
-1. Add the file to this repo (e.g. `skills/my-skill.md`)
-2. Register it in the `FILES` map in `install.sh`
+1. Add the file to this repo. A skill goes in `skills/<name>/SKILL.md`
+2. Register it: a skill in the `skills` list of `.claude-plugin/plugin.json`, any other file in the `FILES` map in `install.sh`
 3. Commit and push
-4. Run `/sync-claude` on all machines
+4. Run `/qtq:sync-claude` on all machines
 
 ## Editing config on a machine
 

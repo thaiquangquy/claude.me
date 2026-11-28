@@ -42,7 +42,8 @@ bash tests/cases/05_conflict_override.sh
 | `05_conflict_override` | Real conflict, answer `o` — backup taken, file replaced with a symlink |
 | `06_conflict_append` | Real conflict, answer `a` — backup taken, repo content appended to the local file |
 | `07_noninteractive_default_skip` | Conflict with stdin redirected from `/dev/null` — defaults to skip automatically, doesn't hang |
-| `08_files_manifest_dirs_match` | Static check (no fixture): every `skills/<name>/SKILL.md` entry in the `FILES` map has a matching `mkdir -p` line, and vice versa |
+| `08_plugin_lists_every_skill` | Static check (no fixture): the plugin is named `qtq` and `plugin.json` lists every `skills/` folder |
+| `09_removes_old_skill_links` | Old skill symlinks into this repo are removed, other skills are left alone, and re-running keeps the `skills/qtq` link |
 
 ### Debugging a failing case
 
@@ -80,10 +81,8 @@ see the prompts, backups, and messages for yourself.
      conflict prompt
    - `statusline.sh` — byte-identical to the repo's → silently symlinked,
      no prompt
-   - `skills/blind-spot-pass/SKILL.md` — already a real symlink into this
-     repo → reports `[up-to-date]`
-   - everything else (`settings.json`, the remaining skills) is absent →
-     reports `[linked]`
+   - `settings.json` — already a real symlink into this repo → reports
+     `[up-to-date]`
 
 2. Run `install.sh` against it:
 
